@@ -61,7 +61,7 @@ static TypedImage read_pgm_typed(const char *filename)
     }
 
     size_t count = (size_t)image.width * (size_t)image.height;
-    image.data = malloc(count * sizeof(*image.data));
+    image.data = (PIXEL_TYPE *)malloc(count * sizeof(*image.data));
     typed_check_alloc(image.data);
     for (size_t i = 0; i < count; i++) {
         unsigned int pixel;
